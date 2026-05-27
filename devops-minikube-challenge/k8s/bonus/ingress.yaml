@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: devops-flask
+  namespace: devops-challenge
+  labels:
+    app.kubernetes.io/name: devops-flask
+    app.kubernetes.io/part-of: devops-challenge
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: devops.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: devops-flask
+                port:
+                  number: 8080
